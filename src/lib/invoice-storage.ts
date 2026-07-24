@@ -7,17 +7,33 @@ const KEY_BUSINESS = "gst_invoice_business";
 
 export const emptyInvoice = (): InvoiceData => ({
   business: {
-    name: "", logo: "", tagline: "", address: "", phone: "", email: "",
-    gstin: "", state: "", stateCode: "", bankName: "", accountNo: "",
-    ifsc: "", branch: "", terms: "Goods once sold will not be taken back.",
+    name: "",
+    logo: "",
+    tagline: "",
+    address: "",
+    phone: "",
+    email: "",
+    gstin: "",
+    state: "",
+    stateCode: "",
+    bankName: "",
+    accountNo: "",
+    ifsc: "",
+    branch: "",
+    terms: "Goods once sold will not be taken back.",
   },
   buyer: { name: "", address: "", gstin: "", state: "", stateCode: "", placeOfSupply: "" },
   invoice: {
     number: "INV-001",
     date: new Date().toISOString().slice(0, 10),
-    grNo: "", challanNo: "", transportBy: "", orderRef: "",
+    grNo: "",
+    challanNo: "",
+    transportBy: "",
+    orderRef: "",
   },
-  items: [{ description: "", hsn: "", qty: 1, unit: "Nos", rate: 0, discount: 0, gstRate: 18, notes: "" }],
+  items: [
+    { description: "", hsn: "", qty: 1, unit: "Nos", rate: 0, discount: 0, gstRate: 18, notes: "" },
+  ],
   settings: { roundOff: true, saveToLocal: true, watermark: false },
 });
 
@@ -39,14 +55,27 @@ export function loadCurrent(): InvoiceData | null {
     }
     return null;
   }
-  try { return JSON.parse(raw); } catch { return null; }
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
 }
 
-export interface Draft { id: string; name: string; savedAt: string; data: InvoiceData; }
+export interface Draft {
+  id: string;
+  name: string;
+  savedAt: string;
+  data: InvoiceData;
+}
 
 export function listDrafts(): Draft[] {
   if (typeof window === "undefined") return [];
-  try { return JSON.parse(localStorage.getItem(KEY_DRAFTS) || "[]"); } catch { return []; }
+  try {
+    return JSON.parse(localStorage.getItem(KEY_DRAFTS) || "[]");
+  } catch {
+    return [];
+  }
 }
 
 export function saveDraft(data: InvoiceData, name?: string) {
@@ -90,7 +119,12 @@ export function emptyTemplateInvoice(config: TemplateConfig): TemplateInvoiceDat
 
   const extraFields: Record<string, string> = {};
   for (const f of config.extraFields) {
-    if (f.key === "invoiceDate" || f.key === "billDate" || f.key === "paymentDate" || f.key === "invoiceDate") {
+    if (
+      f.key === "invoiceDate" ||
+      f.key === "billDate" ||
+      f.key === "paymentDate" ||
+      f.key === "invoiceDate"
+    ) {
       extraFields[f.key] = new Date().toISOString().slice(0, 10);
     } else {
       extraFields[f.key] = "";
@@ -128,7 +162,11 @@ export function loadTemplateInvoice(category: string): TemplateInvoiceData | nul
   if (typeof window === "undefined") return null;
   const raw = localStorage.getItem(templateKey(category));
   if (!raw) return null;
-  try { return JSON.parse(raw) as TemplateInvoiceData; } catch { return null; }
+  try {
+    return JSON.parse(raw) as TemplateInvoiceData;
+  } catch {
+    return null;
+  }
 }
 
 export function clearTemplateInvoice(category: string) {

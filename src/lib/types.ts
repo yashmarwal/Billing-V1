@@ -1,13 +1,5 @@
 export type FieldType =
-  | "text"
-  | "number"
-  | "email"
-  | "tel"
-  | "date"
-  | "textarea"
-  | "select"
-  | "file"
-  | "checkbox";
+  "text" | "number" | "email" | "tel" | "date" | "textarea" | "select" | "file" | "checkbox";
 
 export interface FieldDef {
   key: string;
@@ -44,11 +36,7 @@ export interface TaxDef {
   isDeduction?: boolean;
 }
 
-export type ComputeMode =
-  | "direct"
-  | "qty*rate"
-  | "qty*rate-disc"
-  | "qty*rate*(1-discPct/100)";
+export type ComputeMode = "direct" | "qty*rate" | "qty*rate-disc" | "qty*rate*(1-discPct/100)";
 
 export interface TemplateConfig {
   category: string;

@@ -6,8 +6,19 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import {
-  ChevronLeft, ChevronRight, Plus, Trash2, Copy,
-  Building2, User, List, FileText, Receipt, Upload, X, Printer,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  Trash2,
+  Copy,
+  Building2,
+  User,
+  List,
+  FileText,
+  Receipt,
+  Upload,
+  X,
+  Printer,
 } from "lucide-react";
 import type { TemplateConfig, TemplateInvoiceData, TemplateItem, FieldDef } from "@/lib/types";
 import { computeLineAmount } from "@/lib/calculations";
@@ -81,7 +92,10 @@ export function TemplateForm({ config, data, onChange }: Props) {
   };
 
   // totals for summary step
-  const subtotal = data.items.reduce((s, it) => s + computeLineAmount(it, config.lineItemCompute), 0);
+  const subtotal = data.items.reduce(
+    (s, it) => s + computeLineAmount(it, config.lineItemCompute),
+    0,
+  );
   const enabledTaxes = config.taxes.filter((t) => data.taxEnabled[t.key] ?? t.enabled);
   const taxTotal = enabledTaxes
     .filter((t) => !t.isDeduction)
@@ -232,7 +246,9 @@ function FieldsPanel({ title, fields, values, onChange, context }: FieldsPanelPr
 
   return (
     <div className="space-y-3">
-      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{title}</h3>
+      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+        {title}
+      </h3>
       <div className="grid grid-cols-2 gap-2">
         {visibleFields.map((f) => (
           <FieldInput
@@ -247,7 +263,15 @@ function FieldsPanel({ title, fields, values, onChange, context }: FieldsPanelPr
   );
 }
 
-function FieldInput({ field, value, onChange }: { field: FieldDef; value: string; onChange: (v: string) => void }) {
+function FieldInput({
+  field,
+  value,
+  onChange,
+}: {
+  field: FieldDef;
+  value: string;
+  onChange: (v: string) => void;
+}) {
   const id = useId();
   const colSpan = field.span === "full" ? "col-span-2" : "";
   const labelNode = (
@@ -284,7 +308,11 @@ function FieldInput({ field, value, onChange }: { field: FieldDef; value: string
           className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
           <option value="">Select…</option>
-          {field.options?.map((o) => <option key={o} value={o}>{o}</option>)}
+          {field.options?.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
         </select>
       </div>
     );
@@ -311,10 +339,16 @@ function FieldInput({ field, value, onChange }: { field: FieldDef; value: string
 function LogoUploadField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div className="rounded-lg border bg-card p-3 space-y-2">
-      <p className="text-xs font-medium text-muted-foreground">Business Logo <span className="text-[10px]">(optional)</span></p>
+      <p className="text-xs font-medium text-muted-foreground">
+        Business Logo <span className="text-[10px]">(optional)</span>
+      </p>
       {value ? (
         <div className="flex items-center gap-3">
-          <img src={value} alt="logo" className="h-12 max-w-[120px] object-contain rounded border bg-muted/20" />
+          <img
+            src={value}
+            alt="logo"
+            className="h-12 max-w-[120px] object-contain rounded border bg-muted/20"
+          />
           <button
             type="button"
             onClick={() => onChange("")}
@@ -362,7 +396,9 @@ function ItemsPanel({ config, items, onAdd, onRemove, onDup, onUpdate, compute }
 
   return (
     <div className="space-y-3">
-      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Line Items</h3>
+      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+        Line Items
+      </h3>
       <div className="space-y-3">
         {items.map((item, idx) => {
           const amount = computeLineAmount(item, compute);
@@ -379,10 +415,22 @@ function ItemsPanel({ config, items, onAdd, onRemove, onDup, onUpdate, compute }
                   </span>
                 </span>
                 <div className="flex gap-1">
-                  <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => onDup(item.id)} title="Duplicate">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-7 w-7"
+                    onClick={() => onDup(item.id)}
+                    title="Duplicate"
+                  >
                     <Copy className="h-3.5 w-3.5" />
                   </Button>
-                  <Button size="icon" variant="ghost" className="h-7 w-7 text-destructive hover:text-destructive" onClick={() => onRemove(item.id)} title="Remove">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-7 w-7 text-destructive hover:text-destructive"
+                    onClick={() => onRemove(item.id)}
+                    title="Remove"
+                  >
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
                 </div>
@@ -402,20 +450,35 @@ function ItemsPanel({ config, items, onAdd, onRemove, onDup, onUpdate, compute }
                         className="flex h-8 w-full rounded-md border border-input bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                       >
                         <option value="">Select…</option>
-                        {col.options?.map((o) => <option key={o} value={o}>{o}</option>)}
+                        {col.options?.map((o) => (
+                          <option key={o} value={o}>
+                            {o}
+                          </option>
+                        ))}
                       </select>
                     ) : (
                       <Input
                         type={col.type === "number" ? "number" : "text"}
-                        value={item[col.key] === 0 && col.type === "number" ? "" : String(item[col.key] ?? "")}
+                        value={
+                          item[col.key] === 0 && col.type === "number"
+                            ? ""
+                            : String(item[col.key] ?? "")
+                        }
                         placeholder={col.placeholder ?? (col.type === "number" ? "0" : "")}
                         className="h-8 text-xs"
                         min={col.type === "number" ? 0 : undefined}
-                        onWheel={col.type === "number" ? (e) => (e.target as HTMLInputElement).blur() : undefined}
+                        onWheel={
+                          col.type === "number"
+                            ? (e) => (e.target as HTMLInputElement).blur()
+                            : undefined
+                        }
                         onChange={(e) => {
-                          const v = col.type === "number"
-                            ? (e.target.value === "" ? 0 : Number(e.target.value))
-                            : e.target.value;
+                          const v =
+                            col.type === "number"
+                              ? e.target.value === ""
+                                ? 0
+                                : Number(e.target.value)
+                              : e.target.value;
                           onUpdate(item.id, col.key, v);
                         }}
                       />
@@ -446,12 +509,23 @@ interface SummaryPanelProps {
   onTaxToggle: (key: string, enabled: boolean) => void;
 }
 
-function SummaryPanel({ config, data, subtotal, taxTotal, deductions, grand, onTaxToggle }: SummaryPanelProps) {
-  const fmt = (n: number) => n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function SummaryPanel({
+  config,
+  data,
+  subtotal,
+  taxTotal,
+  deductions,
+  grand,
+  onTaxToggle,
+}: SummaryPanelProps) {
+  const fmt = (n: number) =>
+    n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
     <div className="space-y-4">
-      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Tax & Summary</h3>
+      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+        Tax & Summary
+      </h3>
 
       {/* Tax toggles */}
       <div className="space-y-2">
@@ -461,7 +535,10 @@ function SummaryPanel({ config, data, subtotal, taxTotal, deductions, grand, onT
           </div>
         )}
         {config.taxes.map((t) => (
-          <div key={t.key} className="flex items-center justify-between rounded-lg border bg-card p-3">
+          <div
+            key={t.key}
+            className="flex items-center justify-between rounded-lg border bg-card p-3"
+          >
             <div>
               <p className="text-xs font-medium">{t.label}</p>
               {t.note && <p className="text-[10px] text-muted-foreground">{t.note}</p>}
