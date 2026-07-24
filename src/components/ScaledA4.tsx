@@ -25,10 +25,7 @@ export function ScaledA4({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      style={{ width: "100%", overflow: "hidden", height: wrapH }}
-    >
+    <div ref={containerRef} style={{ width: "100%", overflow: "hidden", height: wrapH }}>
       <div
         ref={contentRef}
         style={{

@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetDescription } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Toaster } from "@/components/ui/sonner";
@@ -55,20 +62,32 @@ function SettingsSheet({ data, setSetting }: SettingsSheetProps) {
         <div className="space-y-3 flex-1">
           {(
             [
-              { key: "roundOff" as const, label: "Round off grand total", desc: "Rounds to nearest rupee" },
-              { key: "saveToLocal" as const, label: "Auto-save to device", desc: "Saves in browser storage" },
-              { key: "watermark" as const, label: "Show watermark", desc: "Adds faint business name" },
+              {
+                key: "roundOff" as const,
+                label: "Round off grand total",
+                desc: "Rounds to nearest rupee",
+              },
+              {
+                key: "saveToLocal" as const,
+                label: "Auto-save to device",
+                desc: "Saves in browser storage",
+              },
+              {
+                key: "watermark" as const,
+                label: "Show watermark",
+                desc: "Adds faint business name",
+              },
             ] as const
           ).map(({ key, label, desc }) => (
-            <div key={key} className="flex items-center justify-between rounded-xl border bg-card p-4">
+            <div
+              key={key}
+              className="flex items-center justify-between rounded-xl border bg-card p-4"
+            >
               <div>
                 <p className="text-sm font-medium">{label}</p>
                 <p className="text-[11px] text-muted-foreground">{desc}</p>
               </div>
-              <Switch
-                checked={data.settings[key]}
-                onCheckedChange={(v) => setSetting(key, v)}
-              />
+              <Switch checked={data.settings[key]} onCheckedChange={(v) => setSetting(key, v)} />
             </div>
           ))}
           <div className="flex items-center justify-between rounded-xl border bg-card p-4">
@@ -169,7 +188,6 @@ export function TemplateInvoicePage({ config, category }: Props) {
 
       {/* ── Mobile layout ── */}
       <div className="lg:hidden no-print">
-
         {/* Edit tab content */}
         {mobileTab === "edit" && (
           <div className="px-4 pt-5 pb-28 space-y-4">
@@ -201,11 +219,7 @@ export function TemplateInvoicePage({ config, category }: Props) {
           <div className="pt-4 pb-28">
             <div className="flex items-center justify-between px-4 mb-3">
               <p className="text-xs font-medium text-muted-foreground">{config.displayName}</p>
-              <Button
-                size="sm"
-                className="h-8 gap-1 text-xs px-3"
-                onClick={() => window.print()}
-              >
+              <Button size="sm" className="h-8 gap-1 text-xs px-3" onClick={() => window.print()}>
                 <Printer className="h-3.5 w-3.5" /> Print / PDF
               </Button>
             </div>
@@ -229,11 +243,7 @@ export function TemplateInvoicePage({ config, category }: Props) {
                 )}
                 onClick={() => setMobileTab(tab)}
               >
-                {tab === "edit" ? (
-                  <FileText className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
+                {tab === "edit" ? <FileText className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 {tab === "edit" ? "Edit" : "Preview"}
               </button>
             ))}

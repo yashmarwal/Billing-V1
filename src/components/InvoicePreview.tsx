@@ -1,3 +1,4 @@
+import { QRCodeSVG } from "qrcode.react";
 import { calcTotals, fmt, numberToWords, type InvoiceData } from "@/lib/calculations";
 
 export function InvoicePreview({ data }: { data: InvoiceData }) {
@@ -7,9 +8,31 @@ export function InvoicePreview({ data }: { data: InvoiceData }) {
   const inv = data.invoice;
 
   return (
-    <div className="invoice-sheet bg-white text-black mx-auto p-6 shadow-sm border border-neutral-200 print:shadow-none print:border-0 print:p-8" style={{ width: "210mm", minHeight: "297mm", fontFamily: "'Inter', sans-serif", fontSize: "11px", position: "relative" }}>
+    <div
+      className="invoice-sheet bg-white text-black mx-auto p-6 shadow-sm border border-neutral-200 print:shadow-none print:border-0 print:p-8"
+      style={{
+        width: "210mm",
+        minHeight: "297mm",
+        fontFamily: "'Inter', sans-serif",
+        fontSize: "11px",
+        position: "relative",
+      }}
+    >
       {data.settings.watermark && (
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: 0.06, pointerEvents: "none", fontSize: "120px", fontWeight: 900, transform: "rotate(-30deg)" }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            opacity: 0.06,
+            pointerEvents: "none",
+            fontSize: "120px",
+            fontWeight: 900,
+            transform: "rotate(-30deg)",
+          }}
+        >
           {b.name || "INVOICE"}
         </div>
       )}
@@ -23,17 +46,28 @@ export function InvoicePreview({ data }: { data: InvoiceData }) {
         {b.logo && b.logo.startsWith("data:") ? (
           <img src={b.logo} alt="logo" className="h-16 w-16 object-contain" />
         ) : b.logo ? (
-          <div className="h-16 w-16 rounded-full bg-black text-white flex items-center justify-center font-bold text-lg print:bg-black print:text-white">{b.logo}</div>
+          <div className="h-16 w-16 rounded-full bg-black text-white flex items-center justify-center font-bold text-lg print:bg-black print:text-white">
+            {b.logo}
+          </div>
         ) : null}
         <div className="flex-1 text-center">
-          <h1 className="text-2xl font-bold tracking-tight print:!text-black">{b.name || "Your Business Name"}</h1>
+          <h1 className="text-2xl font-bold tracking-tight print:!text-black">
+            {b.name || "Your Business Name"}
+          </h1>
           {b.tagline && <div className="italic text-[11px] print:!text-black">{b.tagline}</div>}
           <div className="text-[10px] mt-1 whitespace-pre-line print:!text-black">{b.address}</div>
           <div className="text-[10px] print:!text-black">
-            {b.phone && <>Ph: {b.phone} </>}{b.email && <> | {b.email}</>}
+            {b.phone && <>Ph: {b.phone} </>}
+            {b.email && <> | {b.email}</>}
           </div>
           <div className="text-[10px] font-semibold print:!text-black">
-            {b.gstin && <>GSTIN: {b.gstin}</>}{b.state && <> | State: {b.state} ({b.stateCode})</>}
+            {b.gstin && <>GSTIN: {b.gstin}</>}
+            {b.state && (
+              <>
+                {" "}
+                | State: {b.state} ({b.stateCode})
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -45,18 +79,48 @@ export function InvoicePreview({ data }: { data: InvoiceData }) {
           <div className="font-semibold">{buyer.name || "—"}</div>
           <div className="whitespace-pre-line">{buyer.address}</div>
           {buyer.gstin && <div>GSTIN: {buyer.gstin}</div>}
-          {buyer.state && <div>State: {buyer.state} ({buyer.stateCode})</div>}
+          {buyer.state && (
+            <div>
+              State: {buyer.state} ({buyer.stateCode})
+            </div>
+          )}
           {buyer.placeOfSupply && <div>Place of Supply: {buyer.placeOfSupply}</div>}
         </div>
         <div className="p-2 text-[10px]">
           <table className="w-full">
             <tbody>
-              <tr><td className="font-semibold py-0.5">Invoice No</td><td>{inv.number}</td></tr>
-              <tr><td className="font-semibold py-0.5">Date</td><td>{inv.date}</td></tr>
-              {inv.grNo && <tr><td className="font-semibold py-0.5">GR No</td><td>{inv.grNo}</td></tr>}
-              {inv.challanNo && <tr><td className="font-semibold py-0.5">Challan No</td><td>{inv.challanNo}</td></tr>}
-              {inv.transportBy && <tr><td className="font-semibold py-0.5">Transport</td><td>{inv.transportBy}</td></tr>}
-              {inv.orderRef && <tr><td className="font-semibold py-0.5">Order Ref</td><td>{inv.orderRef}</td></tr>}
+              <tr>
+                <td className="font-semibold py-0.5">Invoice No</td>
+                <td>{inv.number}</td>
+              </tr>
+              <tr>
+                <td className="font-semibold py-0.5">Date</td>
+                <td>{inv.date}</td>
+              </tr>
+              {inv.grNo && (
+                <tr>
+                  <td className="font-semibold py-0.5">GR No</td>
+                  <td>{inv.grNo}</td>
+                </tr>
+              )}
+              {inv.challanNo && (
+                <tr>
+                  <td className="font-semibold py-0.5">Challan No</td>
+                  <td>{inv.challanNo}</td>
+                </tr>
+              )}
+              {inv.transportBy && (
+                <tr>
+                  <td className="font-semibold py-0.5">Transport</td>
+                  <td>{inv.transportBy}</td>
+                </tr>
+              )}
+              {inv.orderRef && (
+                <tr>
+                  <td className="font-semibold py-0.5">Order Ref</td>
+                  <td>{inv.orderRef}</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -95,7 +159,17 @@ export function InvoicePreview({ data }: { data: InvoiceData }) {
             </tr>
           ))}
           {Array.from({ length: Math.max(0, 5 - data.items.length) }).map((_, i) => (
-            <tr key={`e${i}`}><td className="border border-black p-1">&nbsp;</td><td className="border border-black"></td><td className="border border-black"></td><td className="border border-black"></td><td className="border border-black"></td><td className="border border-black"></td><td className="border border-black"></td><td className="border border-black"></td><td className="border border-black"></td></tr>
+            <tr key={`e${i}`}>
+              <td className="border border-black p-1">&nbsp;</td>
+              <td className="border border-black"></td>
+              <td className="border border-black"></td>
+              <td className="border border-black"></td>
+              <td className="border border-black"></td>
+              <td className="border border-black"></td>
+              <td className="border border-black"></td>
+              <td className="border border-black"></td>
+              <td className="border border-black"></td>
+            </tr>
           ))}
         </tbody>
       </table>
@@ -105,31 +179,60 @@ export function InvoicePreview({ data }: { data: InvoiceData }) {
         <div className="p-2 text-[10px]">
           <div className="font-semibold">Amount in Words:</div>
           <div className="italic">{numberToWords(t.grand)}</div>
-          {(b.bankName || b.accountNo) && (
-            <div className="mt-3">
-              <div className="font-semibold">Bank Details:</div>
-              {b.bankName && <div>Bank: {b.bankName}</div>}
-              {b.accountNo && <div>A/C: {b.accountNo}</div>}
-              {b.ifsc && <div>IFSC: {b.ifsc}</div>}
-              {b.branch && <div>Branch: {b.branch}</div>}
+          {(b.bankName || b.accountNo || b.upiId) && (
+            <div className="mt-3 flex gap-4 items-start">
+              <div className="flex-1">
+                <div className="font-semibold">Payment Details:</div>
+                {b.bankName && <div>Bank: {b.bankName}</div>}
+                {b.accountNo && <div>A/C: {b.accountNo}</div>}
+                {b.ifsc && <div>IFSC: {b.ifsc}</div>}
+                {b.branch && <div>Branch: {b.branch}</div>}
+                {b.upiId && <div>UPI: {b.upiId}</div>}
+              </div>
+              {b.upiId && (
+                <div className="border p-1 bg-white flex-shrink-0">
+                  <QRCodeSVG
+                    value={`upi://pay?pa=${b.upiId}&pn=${encodeURIComponent(b.name || "")}&am=${t.grand}&cu=INR`}
+                    size={64}
+                  />
+                </div>
+              )}
             </div>
           )}
         </div>
         <div className="p-2 text-[10px] border-l border-black">
           <table className="w-full">
             <tbody>
-              <tr><td>Subtotal</td><td className="text-right">{fmt(t.subtotal)}</td></tr>
+              <tr>
+                <td>Subtotal</td>
+                <td className="text-right">{fmt(t.subtotal)}</td>
+              </tr>
               {t.sameState ? (
                 <>
-                  <tr><td>CGST</td><td className="text-right">{fmt(t.cgst)}</td></tr>
-                  <tr><td>SGST</td><td className="text-right">{fmt(t.sgst)}</td></tr>
+                  <tr>
+                    <td>CGST</td>
+                    <td className="text-right">{fmt(t.cgst)}</td>
+                  </tr>
+                  <tr>
+                    <td>SGST</td>
+                    <td className="text-right">{fmt(t.sgst)}</td>
+                  </tr>
                 </>
               ) : (
-                <tr><td>IGST</td><td className="text-right">{fmt(t.igst)}</td></tr>
+                <tr>
+                  <td>IGST</td>
+                  <td className="text-right">{fmt(t.igst)}</td>
+                </tr>
               )}
-              {data.settings.roundOff && <tr><td>Round Off</td><td className="text-right">{fmt(t.roundOff)}</td></tr>}
+              {data.settings.roundOff && (
+                <tr>
+                  <td>Round Off</td>
+                  <td className="text-right">{fmt(t.roundOff)}</td>
+                </tr>
+              )}
               <tr className="font-bold border-t border-black text-[12px]">
-                <td className="pt-1">Grand Total</td><td className="text-right pt-1">₹ {fmt(t.grand)}</td>
+                <td className="pt-1">Grand Total</td>
+                <td className="text-right pt-1">₹ {fmt(t.grand)}</td>
               </tr>
             </tbody>
           </table>
