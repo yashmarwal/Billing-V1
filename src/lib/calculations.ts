@@ -69,11 +69,16 @@ export function computeLineAmount(item: TemplateItem, mode: ComputeMode): number
   const discPct = Number(item.discountPct) || 0;
 
   switch (mode) {
-    case "direct": return Math.max(0, amount);
-    case "qty*rate": return Math.max(0, qty * rate);
-    case "qty*rate-disc": return Math.max(0, qty * rate - disc);
-    case "qty*rate*(1-discPct/100)": return Math.max(0, qty * rate * (1 - discPct / 100));
-    default: return Math.max(0, amount);
+    case "direct":
+      return Math.max(0, amount);
+    case "qty*rate":
+      return Math.max(0, qty * rate);
+    case "qty*rate-disc":
+      return Math.max(0, qty * rate - disc);
+    case "qty*rate*(1-discPct/100)":
+      return Math.max(0, qty * rate * (1 - discPct / 100));
+    default:
+      return Math.max(0, amount);
   }
 }
 
@@ -85,8 +90,7 @@ export function rowAmount(item: Item): number {
 
 export function calcTotals(data: InvoiceData) {
   const sameState =
-    !!data.business.stateCode &&
-    data.business.stateCode.trim() === data.buyer.stateCode.trim();
+    !!data.business.stateCode && data.business.stateCode.trim() === data.buyer.stateCode.trim();
 
   const rows = data.items.map((i) => {
     const amount = rowAmount(i);
@@ -100,10 +104,16 @@ export function calcTotals(data: InvoiceData) {
     };
   });
 
-  const subtotal = rows.reduce((s, r) => s + r.amount, 0);
-  const cgst = rows.reduce((s, r) => s + r.cgst, 0);
-  const sgst = rows.reduce((s, r) => s + r.sgst, 0);
-  const igst = rows.reduce((s, r) => s + r.igst, 0);
+  const { subtotal, cgst, sgst, igst } = rows.reduce(
+    (acc, r) => {
+      acc.subtotal += r.amount;
+      acc.cgst += r.cgst;
+      acc.sgst += r.sgst;
+      acc.igst += r.igst;
+      return acc;
+    },
+    { subtotal: 0, cgst: 0, sgst: 0, igst: 0 },
+  );
   const totalTax = cgst + sgst + igst;
   const preRound = subtotal + totalTax;
   const grand = data.settings.roundOff ? Math.round(preRound) : preRound;
@@ -118,15 +128,47 @@ export const fmt = (n: number) =>
 export function numberToWords(num: number): string {
   const n = Math.round(num);
   if (n === 0) return "Zero Rupees Only";
-  const a = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
-  const b = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  const a = [
+    "",
+    "One",
+    "Two",
+    "Three",
+    "Four",
+    "Five",
+    "Six",
+    "Seven",
+    "Eight",
+    "Nine",
+    "Ten",
+    "Eleven",
+    "Twelve",
+    "Thirteen",
+    "Fourteen",
+    "Fifteen",
+    "Sixteen",
+    "Seventeen",
+    "Eighteen",
+    "Nineteen",
+  ];
+  const b = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
   const inWords = (x: number): string => {
     if (x < 20) return a[x];
-    if (x < 100) return b[Math.floor(x/10)] + (x%10 ? " " + a[x%10] : "");
-    if (x < 1000) return a[Math.floor(x/100)] + " Hundred" + (x%100 ? " " + inWords(x%100) : "");
-    if (x < 100000) return inWords(Math.floor(x/1000)) + " Thousand" + (x%1000 ? " " + inWords(x%1000) : "");
-    if (x < 10000000) return inWords(Math.floor(x/100000)) + " Lakh" + (x%100000 ? " " + inWords(x%100000) : "");
-    return inWords(Math.floor(x/10000000)) + " Crore" + (x%10000000 ? " " + inWords(x%10000000) : "");
+    if (x < 100) return b[Math.floor(x / 10)] + (x % 10 ? " " + a[x % 10] : "");
+    if (x < 1000)
+      return a[Math.floor(x / 100)] + " Hundred" + (x % 100 ? " " + inWords(x % 100) : "");
+    if (x < 100000)
+      return (
+        inWords(Math.floor(x / 1000)) + " Thousand" + (x % 1000 ? " " + inWords(x % 1000) : "")
+      );
+    if (x < 10000000)
+      return (
+        inWords(Math.floor(x / 100000)) + " Lakh" + (x % 100000 ? " " + inWords(x % 100000) : "")
+      );
+    return (
+      inWords(Math.floor(x / 10000000)) +
+      " Crore" +
+      (x % 10000000 ? " " + inWords(x % 10000000) : "")
+    );
   };
   return inWords(n) + " Rupees Only";
 }
