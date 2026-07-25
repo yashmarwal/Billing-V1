@@ -2,8 +2,17 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ALL_CATEGORIES } from "@/lib/template-configs";
 import type { TemplateConfig } from "@/lib/types";
 import {
-  GraduationCap, ShoppingCart, UtensilsCrossed, Stethoscope,
-  Briefcase, HardHat, Truck, Scissors, Factory, ArrowRight, FileText,
+  GraduationCap,
+  ShoppingCart,
+  UtensilsCrossed,
+  Stethoscope,
+  Briefcase,
+  HardHat,
+  Truck,
+  Scissors,
+  Factory,
+  ArrowRight,
+  FileText,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -11,20 +20,72 @@ export const Route = createFileRoute("/")({
 });
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  GraduationCap, ShoppingCart, UtensilsCrossed, Stethoscope,
-  Briefcase, HardHat, Truck, Scissors, Factory,
+  GraduationCap,
+  ShoppingCart,
+  UtensilsCrossed,
+  Stethoscope,
+  Briefcase,
+  HardHat,
+  Truck,
+  Scissors,
+  Factory,
 };
 
 const COLOR_MAP: Record<string, { bg: string; icon: string; border: string; ring: string }> = {
-  coaching:     { bg: "bg-violet-50",  icon: "text-violet-600",  border: "border-violet-200", ring: "ring-violet-200" },
-  retail:       { bg: "bg-emerald-50", icon: "text-emerald-600", border: "border-emerald-200", ring: "ring-emerald-200" },
-  restaurant:   { bg: "bg-orange-50",  icon: "text-orange-600",  border: "border-orange-200", ring: "ring-orange-200" },
-  medical:      { bg: "bg-red-50",     icon: "text-red-600",     border: "border-red-200",    ring: "ring-red-200" },
-  freelance:    { bg: "bg-blue-50",    icon: "text-blue-600",    border: "border-blue-200",   ring: "ring-blue-200" },
-  construction: { bg: "bg-yellow-50",  icon: "text-yellow-700",  border: "border-yellow-200", ring: "ring-yellow-200" },
-  transport:    { bg: "bg-cyan-50",    icon: "text-cyan-700",    border: "border-cyan-200",   ring: "ring-cyan-200" },
-  salon:        { bg: "bg-pink-50",    icon: "text-pink-600",    border: "border-pink-200",   ring: "ring-pink-200" },
-  manufacturer: { bg: "bg-stone-50",   icon: "text-stone-700",   border: "border-stone-200",  ring: "ring-stone-200" },
+  coaching: {
+    bg: "bg-violet-50",
+    icon: "text-violet-600",
+    border: "border-violet-200",
+    ring: "ring-violet-200",
+  },
+  retail: {
+    bg: "bg-emerald-50",
+    icon: "text-emerald-600",
+    border: "border-emerald-200",
+    ring: "ring-emerald-200",
+  },
+  restaurant: {
+    bg: "bg-orange-50",
+    icon: "text-orange-600",
+    border: "border-orange-200",
+    ring: "ring-orange-200",
+  },
+  medical: {
+    bg: "bg-red-50",
+    icon: "text-red-600",
+    border: "border-red-200",
+    ring: "ring-red-200",
+  },
+  freelance: {
+    bg: "bg-blue-50",
+    icon: "text-blue-600",
+    border: "border-blue-200",
+    ring: "ring-blue-200",
+  },
+  construction: {
+    bg: "bg-yellow-50",
+    icon: "text-yellow-700",
+    border: "border-yellow-200",
+    ring: "ring-yellow-200",
+  },
+  transport: {
+    bg: "bg-cyan-50",
+    icon: "text-cyan-700",
+    border: "border-cyan-200",
+    ring: "ring-cyan-200",
+  },
+  salon: {
+    bg: "bg-pink-50",
+    icon: "text-pink-600",
+    border: "border-pink-200",
+    ring: "ring-pink-200",
+  },
+  manufacturer: {
+    bg: "bg-stone-50",
+    icon: "text-stone-700",
+    border: "border-stone-200",
+    ring: "ring-stone-200",
+  },
 };
 
 function CategoryCard({ config, index }: { config: TemplateConfig; index: number }) {
@@ -38,7 +99,11 @@ function CategoryCard({ config, index }: { config: TemplateConfig; index: number
   return (
     <button
       onClick={handleClick}
-      style={{ animationDelay: `${index * 50}ms`, animationFillMode: "both", animationDuration: "380ms" }}
+      style={{
+        animationDelay: `${index * 50}ms`,
+        animationFillMode: "both",
+        animationDuration: "380ms",
+      }}
       className="group relative w-full text-left rounded-2xl border bg-card transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring animate-in fade-in slide-in-from-bottom-4 active:scale-[0.98]"
     >
       {/* ── Mobile: horizontal row ── */}
@@ -71,9 +136,7 @@ function CategoryCard({ config, index }: { config: TemplateConfig; index: number
         <h3 className="font-semibold text-base leading-tight mb-1 group-hover:text-primary transition-colors duration-200">
           {config.displayName}
         </h3>
-        <p className="text-xs text-muted-foreground leading-relaxed pr-6">
-          {config.description}
-        </p>
+        <p className="text-xs text-muted-foreground leading-relaxed pr-6">{config.description}</p>
         <span className="absolute bottom-5 right-5 opacity-0 translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0">
           <ArrowRight className={`h-4 w-4 ${colors.icon}`} />
         </span>
@@ -107,17 +170,15 @@ export default function HomePage() {
         {/* Hero */}
         <div className="text-center mb-7 sm:mb-12 animate-in fade-in slide-in-from-bottom-6 duration-500">
           <div className="inline-flex items-center gap-2 rounded-full border bg-muted/60 px-3 py-1 text-xs text-muted-foreground mb-3 sm:mb-4 font-medium">
-            <FileText className="h-3 w-3" />
-            9 industry templates · 100% offline · No login required
+            <FileText className="h-3 w-3" />9 industry templates · 100% offline · No login required
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-2 sm:mb-3">
             Generate professional bills
-            <br className="hidden sm:block" />
-            {" "}for any industry
+            <br className="hidden sm:block" /> for any industry
           </h2>
           <p className="text-muted-foreground max-w-sm sm:max-w-md mx-auto text-sm leading-relaxed">
-            Pick your industry below. Every template is pre-configured with the right
-            fields, tax rules, and document format your business needs.
+            Pick your industry below. Every template is pre-configured with the right fields, tax
+            rules, and document format your business needs.
           </p>
         </div>
 

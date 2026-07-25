@@ -44,11 +44,7 @@ export interface TaxDef {
   isDeduction?: boolean;
 }
 
-export type ComputeMode =
-  | "direct"
-  | "qty*rate"
-  | "qty*rate-disc"
-  | "qty*rate*(1-discPct/100)";
+export type ComputeMode = "direct" | "qty*rate" | "qty*rate-disc" | "qty*rate*(1-discPct/100)";
 
 export interface TemplateConfig {
   category: string;

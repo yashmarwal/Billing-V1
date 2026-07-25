@@ -15,11 +15,24 @@ export function TemplatePreview({ config, data }: Props) {
     0,
   );
 
-  const enabledTaxes = config.taxes.filter((t) => data.taxEnabled[t.key] ?? t.enabled);
-  const taxLines = enabledTaxes.filter((t) => !t.isDeduction);
-  const deductionLines = enabledTaxes.filter((t) => t.isDeduction);
-  const taxTotal = taxLines.reduce((s, t) => s + (subtotal * t.rate) / 100, 0);
-  const totalDeductions = deductionLines.reduce((s, t) => s + (subtotal * t.rate) / 100, 0);
+  const taxLines: typeof config.taxes = [];
+  const deductionLines: typeof config.taxes = [];
+  let taxTotal = 0;
+  let totalDeductions = 0;
+
+  for (let i = 0; i < config.taxes.length; i++) {
+    const t = config.taxes[i];
+    if (data.taxEnabled[t.key] ?? t.enabled) {
+      const amount = (subtotal * t.rate) / 100;
+      if (t.isDeduction) {
+        deductionLines.push(t);
+        totalDeductions += amount;
+      } else {
+        taxLines.push(t);
+        taxTotal += amount;
+      }
+    }
+  }
   const preRound = subtotal + taxTotal - totalDeductions;
   const grand = data.settings.roundOff ? Math.round(preRound) : preRound;
   const roundOff = grand - preRound;
@@ -47,9 +60,16 @@ export function TemplatePreview({ config, data }: Props) {
       {data.settings.watermark && (
         <div
           style={{
-            position: "absolute", inset: 0, display: "flex", alignItems: "center",
-            justifyContent: "center", opacity: 0.05, pointerEvents: "none",
-            fontSize: "100px", fontWeight: 900, transform: "rotate(-30deg)",
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            opacity: 0.05,
+            pointerEvents: "none",
+            fontSize: "100px",
+            fontWeight: 900,
+            transform: "rotate(-30deg)",
             color: "black",
           }}
         >
@@ -73,9 +93,13 @@ export function TemplatePreview({ config, data }: Props) {
               style={{ maxHeight: "56px", maxWidth: "120px" }}
             />
           )}
-          <div className="text-xl font-bold">{data.sender.name || `[${config.senderLabel} Name]`}</div>
+          <div className="text-xl font-bold">
+            {data.sender.name || `[${config.senderLabel} Name]`}
+          </div>
           {data.sender.tagline && <div className="text-[9px] italic">{data.sender.tagline}</div>}
-          {data.sender.address && <div className="text-[9px] whitespace-pre-line mt-0.5">{data.sender.address}</div>}
+          {data.sender.address && (
+            <div className="text-[9px] whitespace-pre-line mt-0.5">{data.sender.address}</div>
+          )}
           <div className="text-[9px] mt-0.5 space-y-0.5">
             {data.sender.contact && <div>Tel: {data.sender.contact}</div>}
             {data.sender.email && <div>Email: {data.sender.email}</div>}
@@ -156,7 +180,9 @@ export function TemplatePreview({ config, data }: Props) {
             <tr key={`e${i}`}>
               <td className="border border-black p-1">&nbsp;</td>
               {allCols.map((col) => (
-                <td key={col.key} className="border border-black p-1">&nbsp;</td>
+                <td key={col.key} className="border border-black p-1">
+                  &nbsp;
+                </td>
               ))}
             </tr>
           ))}
@@ -202,7 +228,9 @@ export function TemplatePreview({ config, data }: Props) {
               {data.settings.roundOff && Math.abs(roundOff) > 0.001 && (
                 <tr>
                   <td className="py-0.5">Round Off</td>
-                  <td className="text-right">{roundOff >= 0 ? "+" : ""}₹{fmt(roundOff)}</td>
+                  <td className="text-right">
+                    {roundOff >= 0 ? "+" : ""}₹{fmt(roundOff)}
+                  </td>
                 </tr>
               )}
               {tipAmount > 0 && (
@@ -213,9 +241,7 @@ export function TemplatePreview({ config, data }: Props) {
               )}
               <tr className="font-bold border-t border-black text-[11px]">
                 <td className="pt-1">Grand Total</td>
-                <td className="text-right pt-1">
-                  ₹{fmt(tipAmount > 0 ? grandWithTip : grand)}
-                </td>
+                <td className="text-right pt-1">₹{fmt(tipAmount > 0 ? grandWithTip : grand)}</td>
               </tr>
             </tbody>
           </table>
@@ -230,9 +256,7 @@ export function TemplatePreview({ config, data }: Props) {
             <div className="whitespace-pre-line text-neutral-700">{config.notes}</div>
           </div>
           <div className="p-2 text-right flex flex-col justify-between min-h-20">
-            <div className="font-semibold">
-              For {data.sender.name || config.senderLabel}
-            </div>
+            <div className="font-semibold">For {data.sender.name || config.senderLabel}</div>
             <div className="border-t border-black pt-1 mt-10">Authorised Signatory</div>
           </div>
         </div>
@@ -247,9 +271,24 @@ export function TemplatePreview({ config, data }: Props) {
 
 // ── Helper sub-components ────────────────────────────────────────────────────
 
-function ReceiverBlock({ label, data, config }: { label: string; data: TemplateInvoiceData; config: TemplateConfig }) {
+function ReceiverBlock({
+  label,
+  data,
+  config,
+}: {
+  label: string;
+  data: TemplateInvoiceData;
+  config: TemplateConfig;
+}) {
   const r = data.receiver;
-  const primary = r.studentName || r.patientName || r.clientName || r.guestName || r.customerName || r.name || r.consignorName;
+  const primary =
+    r.studentName ||
+    r.patientName ||
+    r.clientName ||
+    r.guestName ||
+    r.customerName ||
+    r.name ||
+    r.consignorName;
   const secondary = r.guardianName || r.company || r.consigneeName;
   const address = r.address || r.consignorAddress;
   const gstin = r.gstin;
@@ -267,11 +306,23 @@ function ReceiverBlock({ label, data, config }: { label: string; data: TemplateI
       {gstin && <div>GSTIN: {gstin}</div>}
       {contact && <div>Contact: {contact}</div>}
       {/* Template-specific fields */}
-      {r.class && <div>Class: {r.class} {r.batch ? `| Batch: ${r.batch}` : ""}</div>}
+      {r.class && (
+        <div>
+          Class: {r.class} {r.batch ? `| Batch: ${r.batch}` : ""}
+        </div>
+      )}
       {r.rollNumber && <div>Roll No.: {r.rollNumber}</div>}
-      {r.tableNo && <div>Table: {r.tableNo} {r.covers ? `| Covers: ${r.covers}` : ""}</div>}
+      {r.tableNo && (
+        <div>
+          Table: {r.tableNo} {r.covers ? `| Covers: ${r.covers}` : ""}
+        </div>
+      )}
       {r.orderType && <div>Order: {r.orderType}</div>}
-      {r.age && <div>Age: {r.age} {r.gender ? `| ${r.gender}` : ""}</div>}
+      {r.age && (
+        <div>
+          Age: {r.age} {r.gender ? `| ${r.gender}` : ""}
+        </div>
+      )}
       {r.patientId && <div>Patient ID: {r.patientId}</div>}
       {r.projectRef && <div>Project Ref: {r.projectRef}</div>}
       {r.membershipId && <div>Membership: {r.membershipId}</div>}
@@ -293,23 +344,82 @@ function SenderExtraBlock({ data, config }: { data: TemplateInvoiceData; config:
   if (fields.length === 0) {
     return (
       <div className="text-[9px] space-y-0.5">
-        {ef.academicYear && <div><span className="font-semibold">Academic Year:</span> {ef.academicYear}</div>}
-        {ef.course && <div><span className="font-semibold">Course:</span> {ef.course}</div>}
-        {ef.paymentMode && <div><span className="font-semibold">Payment Mode:</span> {ef.paymentMode}</div>}
-        {ef.paymentTerms && <div><span className="font-semibold">Payment Terms:</span> {ef.paymentTerms}</div>}
-        {ef.dueDate && <div><span className="font-semibold">Due Date:</span> {ef.dueDate}</div>}
-        {ef.outstandingBalance && <div><span className="font-semibold">Outstanding:</span> ₹{ef.outstandingBalance}</div>}
-        {ef.nextDueDate && <div><span className="font-semibold">Next Due:</span> {ef.nextDueDate}</div>}
-        {ef.diagnosis && <div><span className="font-semibold">Diagnosis:</span> {ef.diagnosis}</div>}
-        {ef.raBillNumber && <div><span className="font-semibold">RA Bill No.:</span> {ef.raBillNumber}</div>}
-        {ef.workOrderNumber && <div><span className="font-semibold">WO Number:</span> {ef.workOrderNumber}</div>}
-        {ef.billPeriodFrom && ef.billPeriodTo && (
-          <div><span className="font-semibold">Bill Period:</span> {ef.billPeriodFrom} to {ef.billPeriodTo}</div>
+        {ef.academicYear && (
+          <div>
+            <span className="font-semibold">Academic Year:</span> {ef.academicYear}
+          </div>
         )}
-        {ef.lrNumber && <div><span className="font-semibold">LR/Docket:</span> {ef.lrNumber}</div>}
-        {ef.vehicleNumber && <div><span className="font-semibold">Vehicle:</span> {ef.vehicleNumber}</div>}
-        {ef.mode && <div><span className="font-semibold">Mode:</span> {ef.mode}</div>}
-        {ef.loyaltyPoints && <div><span className="font-semibold">Loyalty Points:</span> {ef.loyaltyPoints}</div>}
+        {ef.course && (
+          <div>
+            <span className="font-semibold">Course:</span> {ef.course}
+          </div>
+        )}
+        {ef.paymentMode && (
+          <div>
+            <span className="font-semibold">Payment Mode:</span> {ef.paymentMode}
+          </div>
+        )}
+        {ef.paymentTerms && (
+          <div>
+            <span className="font-semibold">Payment Terms:</span> {ef.paymentTerms}
+          </div>
+        )}
+        {ef.dueDate && (
+          <div>
+            <span className="font-semibold">Due Date:</span> {ef.dueDate}
+          </div>
+        )}
+        {ef.outstandingBalance && (
+          <div>
+            <span className="font-semibold">Outstanding:</span> ₹{ef.outstandingBalance}
+          </div>
+        )}
+        {ef.nextDueDate && (
+          <div>
+            <span className="font-semibold">Next Due:</span> {ef.nextDueDate}
+          </div>
+        )}
+        {ef.diagnosis && (
+          <div>
+            <span className="font-semibold">Diagnosis:</span> {ef.diagnosis}
+          </div>
+        )}
+        {ef.raBillNumber && (
+          <div>
+            <span className="font-semibold">RA Bill No.:</span> {ef.raBillNumber}
+          </div>
+        )}
+        {ef.workOrderNumber && (
+          <div>
+            <span className="font-semibold">WO Number:</span> {ef.workOrderNumber}
+          </div>
+        )}
+        {ef.billPeriodFrom && ef.billPeriodTo && (
+          <div>
+            <span className="font-semibold">Bill Period:</span> {ef.billPeriodFrom} to{" "}
+            {ef.billPeriodTo}
+          </div>
+        )}
+        {ef.lrNumber && (
+          <div>
+            <span className="font-semibold">LR/Docket:</span> {ef.lrNumber}
+          </div>
+        )}
+        {ef.vehicleNumber && (
+          <div>
+            <span className="font-semibold">Vehicle:</span> {ef.vehicleNumber}
+          </div>
+        )}
+        {ef.mode && (
+          <div>
+            <span className="font-semibold">Mode:</span> {ef.mode}
+          </div>
+        )}
+        {ef.loyaltyPoints && (
+          <div>
+            <span className="font-semibold">Loyalty Points:</span> {ef.loyaltyPoints}
+          </div>
+        )}
       </div>
     );
   }
