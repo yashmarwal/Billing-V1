@@ -5,6 +5,7 @@ import {
   createRootRouteWithContext,
   useRouter,
 } from "@tanstack/react-router";
+import { logger } from "../lib/logger";
 
 function NotFoundComponent() {
   return (
@@ -29,7 +30,7 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+  logger.error(error);
   const router = useRouter();
 
   return (
