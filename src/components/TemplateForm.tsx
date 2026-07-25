@@ -82,13 +82,22 @@ export function TemplateForm({ config, data, onChange }: Props) {
 
   // totals for summary step
   const subtotal = data.items.reduce((s, it) => s + computeLineAmount(it, config.lineItemCompute), 0);
-  const enabledTaxes = config.taxes.filter((t) => data.taxEnabled[t.key] ?? t.enabled);
-  const taxTotal = enabledTaxes
-    .filter((t) => !t.isDeduction)
-    .reduce((s, t) => s + (subtotal * t.rate) / 100, 0);
-  const deductions = enabledTaxes
-    .filter((t) => t.isDeduction)
-    .reduce((s, t) => s + (subtotal * t.rate) / 100, 0);
+
+  const { taxTotal, deductions } = config.taxes.reduce(
+    (acc, t) => {
+      if (data.taxEnabled[t.key] ?? t.enabled) {
+        const amount = (subtotal * t.rate) / 100;
+        if (t.isDeduction) {
+          acc.deductions += amount;
+        } else {
+          acc.taxTotal += amount;
+        }
+      }
+      return acc;
+    },
+    { taxTotal: 0, deductions: 0 }
+  );
+
   const grand = data.settings.roundOff
     ? Math.round(subtotal + taxTotal - deductions)
     : subtotal + taxTotal - deductions;
