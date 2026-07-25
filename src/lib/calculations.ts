@@ -68,13 +68,15 @@ export function computeLineAmount(item: TemplateItem, mode: ComputeMode): number
   const disc = Number(item.discount) || 0;
   const discPct = Number(item.discountPct) || 0;
 
+  let result = 0;
   switch (mode) {
-    case "direct": return Math.max(0, amount);
-    case "qty*rate": return Math.max(0, qty * rate);
-    case "qty*rate-disc": return Math.max(0, qty * rate - disc);
-    case "qty*rate*(1-discPct/100)": return Math.max(0, qty * rate * (1 - discPct / 100));
-    default: return Math.max(0, amount);
+    case "direct": result = amount; break;
+    case "qty*rate": result = qty * rate; break;
+    case "qty*rate-disc": result = qty * rate - disc; break;
+    case "qty*rate*(1-discPct/100)": result = qty * rate * (1 - discPct / 100); break;
+    default: result = amount; break;
   }
+  return Math.max(0, result);
 }
 
 export function rowAmount(item: Item): number {
